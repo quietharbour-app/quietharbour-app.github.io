@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Quiet Harbour</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html" data-site-name>Quiet Harbour</a>
+    <nav aria-label="Main">
+      <a class="only-wide" href="index.html#how">How it works</a>
+      <a href="login.html" data-login-link>Log in</a>
+    </nav>
+    <a class="exit" href="https://www.google.com/search?q=weather" data-exit>Quick exit</a>
+  </div>
+</header>
+<main class="wrap account">
+  <div class="account-top">
+    <h1>Clients</h1>
+    <button class="button plain" type="button" id="logout">Log out</button>
+  </div>
+  <nav class="tabs" aria-label="Advisor pages">
+    <a href="admin.html">Schedule</a>
+    <a href="chats.html">Chats</a>
+    <a href="clients.html" aria-current="page">Clients</a>
+  </nav>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <p id="loading">Loading clients</p>
+
+  <section class="part" id="list" hidden>
+    <div class="field search"><label for="search">Find a client</label><input id="search" type="search" autocomplete="off"></div>
+    <ul class="sessions" id="clients"></ul>
+    <p id="no-clients" hidden>No clients found.</p>
+  </section>
+
+  <div id="detail" hidden>
+    <p class="after"><a href="clients.html#" id="all">All clients</a></p>
+    <div class="account-top"><h2 id="name" tabindex="-1"></h2><a class="button" id="to-chat" href="chats.html">Open chat</a></div>
+    <dl class="data" id="data"></dl>
+    <section class="part">
+      <h2>Sessions and summaries</h2>
+      <p>Only you can see the summaries.</p>
+      <ul class="cards" id="sessions"></ul>
+      <p id="no-sessions" hidden>No sessions yet.</p>
+    </section>
+    <section class="part" id="block-area">
+      <h2 id="block-title">Block this client</h2>
+      <p id="block-text"></p>
+      <button class="button plain" type="button" id="block-open"></button>
+    </section>
+  </div>
+
+  <dialog id="block-dialog" aria-labelledby="block-question">
+    <h2 id="block-question"></h2>
+    <p id="block-explain"></p>
+    <div class="choices">
+      <button class="button" type="button" id="block-confirm"></button>
+      <button class="button plain" type="button" id="block-cancel">Go back</button>
+    </div>
+  </dialog>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>This is not an emergency service. If you are in danger, call your local emergency number.</p>
+      <div data-helplines hidden></div>
+    </div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/clients.js?v=12"></script>
+</body>
+</html>

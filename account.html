@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Quiet Harbour</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html" data-site-name>Quiet Harbour</a>
+    <nav aria-label="Main">
+      <a class="only-wide" href="index.html#how">How it works</a>
+      <a href="login.html" data-login-link>Log in</a>
+    </nav>
+    <a class="exit" href="https://www.google.com/search?q=weather" data-exit>Quick exit</a>
+  </div>
+</header>
+<main class="wrap account">
+  <div class="account-top">
+    <h1 id="hello">My account</h1>
+    <button class="button plain" type="button" id="logout" hidden>Log out</button>
+  </div>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <p id="loading">Loading your account</p>
+
+  <div id="incomplete" hidden>
+    <section class="part"><h2>This account is not complete</h2>
+    <p>It was created without the sign-up form, so it cannot book or chat. Log out and create an account with the form.</p></section>
+  </div>
+
+  <div id="client" hidden>
+    <div id="booking-area">
+      <section class="balance">
+        <strong id="remaining">20</strong>
+        <div>
+          <h2>free sessions left</h2>
+          <p>You started with <span id="total">20</span> sessions of 30 minutes. Cancelled and missed sessions are not counted.</p>
+          <progress id="meter" max="20" value="20" aria-label="Free sessions left"></progress>
+        </div>
+      </section>
+      <section class="part">
+        <h2>Your sessions</h2>
+        <ul class="sessions" id="upcoming"></ul>
+        <p id="no-upcoming" hidden>You have no session booked.</p>
+        <p class="after"><a class="button" href="chat.html">Go to your chat</a></p>
+        <p class="hint" id="removal" hidden></p>
+        <details id="past-area" hidden>
+          <summary>Past sessions</summary>
+          <ul class="sessions" id="past"></ul>
+        </details>
+      </section>
+      <section class="part" id="book-area">
+        <h2>Book a session</h2>
+        <p id="book-info"></p>
+        <div id="picker" hidden>
+          <h3 class="step">Choose a day</h3>
+          <div class="chips" id="days" role="group" aria-label="Days"></div>
+          <h3 class="step">Choose a time</h3>
+          <div class="chips" id="times" role="group" aria-label="Times"></div>
+          <div class="confirm" id="confirm" hidden>
+            <p id="chosen"></p>
+            <button class="button" type="button" id="book">Book session</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="part">
+      <h2>Privacy choice</h2>
+      <label class="check"><input type="checkbox" id="improve"><span>My chats may be used, with identifying details removed, to improve the service.</span></label>
+      <p class="hint" id="improve-status" role="status"></p>
+    </section>
+    <section class="part">
+      <h2>Delete account</h2>
+      <p>Your login is removed at once and upcoming sessions are cancelled. Your chats and summaries are removed 7 days later.</p>
+      <button class="button plain" type="button" id="delete-open">Delete account</button>
+    </section>
+  </div>
+
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <h2 id="cancel-title">Cancel this session?</h2>
+    <p id="cancel-text"></p>
+    <div class="choices">
+      <button class="button danger" type="button" id="cancel-confirm">Cancel session</button>
+      <button class="button plain" type="button" id="cancel-keep">Keep session</button>
+    </div>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Delete your account?</h2>
+    <p>You cannot undo this. You will not be able to log in again with this account.</p>
+    <div class="choices">
+      <button class="button danger" type="button" id="delete-confirm">Delete account</button>
+      <button class="button plain" type="button" id="delete-cancel">Keep account</button>
+    </div>
+  </dialog>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>This is not an emergency service. If you are in danger, call your local emergency number.</p>
+      <div data-helplines hidden></div>
+    </div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/account.js?v=12"></script>
+</body>
+</html>

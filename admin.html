@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Quiet Harbour</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html" data-site-name>Quiet Harbour</a>
+    <nav aria-label="Main">
+      <a class="only-wide" href="index.html#how">How it works</a>
+      <a href="login.html" data-login-link>Log in</a>
+    </nav>
+    <a class="exit" href="https://www.google.com/search?q=weather" data-exit>Quick exit</a>
+  </div>
+</header>
+<main class="wrap account">
+  <div class="account-top">
+    <h1>Your schedule</h1>
+    <button class="button plain" type="button" id="logout">Log out</button>
+  </div>
+  <nav class="tabs" aria-label="Advisor pages">
+    <a href="admin.html" aria-current="page">Schedule</a>
+    <a href="chats.html">Chats<span id="unread" class="count" hidden></span></a>
+    <a href="clients.html">Clients</a>
+  </nav>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <p id="loading">Loading your schedule</p>
+
+  <div id="schedule" hidden>
+    <section class="part">
+      <h2>Booked sessions</h2>
+      <ul class="sessions" id="bookings"></ul>
+      <p id="no-bookings" hidden>No sessions are booked.</p>
+    </section>
+
+    <section class="part" id="todo-area" hidden>
+      <h2>Summaries to write</h2>
+      <ul class="sessions" id="todo"></ul>
+    </section>
+
+    <section class="part">
+      <h2>Your available times</h2>
+      <p>Choose a day, then tap each time you are free. Tap it again to remove it. Every change is saved at once.</p>
+      <div class="dayrow">
+        <button class="button plain" type="button" id="day-back" aria-label="Previous day">Back</button>
+        <label><span class="sr">Day</span><input type="date" id="day"></label>
+        <button class="button plain" type="button" id="day-next" aria-label="Next day">Next</button>
+      </div>
+      <h3 class="step" id="day-title"></h3>
+      <p class="hint" id="saved" role="status"></p>
+      <div id="grid"></div>
+      <p class="hint" id="zone"></p>
+    </section>
+
+    <section class="part">
+      <h2>Days with times</h2>
+      <div class="chips" id="open-days"></div>
+      <p id="no-days" hidden>You have not added any times yet, so clients cannot book.</p>
+    </section>
+  </div>
+
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title">
+    <h2 id="cancel-title">Cancel this session?</h2>
+    <p id="cancel-text"></p>
+    <div class="choices">
+      <button class="button danger" type="button" id="cancel-confirm">Cancel session</button>
+      <button class="button plain" type="button" id="cancel-keep">Keep session</button>
+    </div>
+  </dialog>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>This is not an emergency service. If you are in danger, call your local emergency number.</p>
+      <div data-helplines hidden></div>
+    </div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/admin.js?v=12"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Quiet Harbour</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html" data-site-name>Quiet Harbour</a>
+    <nav aria-label="Main">
+      <a class="only-wide" href="index.html#how">How it works</a>
+      <a href="login.html" data-login-link>Log in</a>
+    </nav>
+    <a class="exit" href="https://www.google.com/search?q=weather" data-exit>Quick exit</a>
+  </div>
+</header>
+<main class="narrow">
+  <h1>Create an account</h1>
+  <p>Already have one? <a href="login.html">Log in</a></p>
+  <p id="notice" class="notice" role="status" tabindex="-1" hidden></p>
+  <form id="signup-form">
+    <div class="field">
+      <label for="nickname">Nickname</label>
+      <input id="nickname" name="nickname" required minlength="2" maxlength="30" autocomplete="off" aria-describedby="nickname-hint">
+      <p class="hint" id="nickname-hint">Do not use your real name.</p>
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required autocomplete="email" aria-describedby="email-hint">
+      <p class="hint" id="email-hint">Use an email that only you can open.</p>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <div class="password">
+        <input id="password" name="password" type="password" required minlength="8" maxlength="72" autocomplete="new-password" aria-describedby="password-hint">
+        <button type="button" data-show-password="password" aria-pressed="false">Show</button>
+      </div>
+      <p class="hint" id="password-hint">At least 8 characters.</p>
+    </div>
+    <fieldset>
+      <legend>Please confirm</legend>
+      <label class="check"><input type="checkbox" name="age" required><span>I am 18 or older.</span></label>
+      <label class="check"><input type="checkbox" name="terms" required><span>I agree to the <a href="terms.html" target="_blank">terms</a> and the <a href="privacy.html" target="_blank">privacy policy</a>.</span></label>
+      <label class="check"><input type="checkbox" name="access" required><span>I agree that the advisor can read my chats and keeps a summary of each session.</span></label>
+    </fieldset>
+    <fieldset class="optional">
+      <legend>Your choice</legend>
+      <label class="check"><input type="checkbox" name="improve"><span>My chats may be used, with identifying details removed, to improve the service. You can change this later.</span></label>
+    </fieldset>
+    <button class="button" type="submit">Create account</button>
+  </form>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>This is not an emergency service. If you are in danger, call your local emergency number.</p>
+      <div data-helplines hidden></div>
+    </div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/signup.js?v=12"></script>
+</body>
+</html>

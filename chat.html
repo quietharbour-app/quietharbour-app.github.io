@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+<title>Quiet Harbour</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="index.html" data-site-name>Quiet Harbour</a>
+    <nav aria-label="Main">
+      <a class="only-wide" href="index.html#how">How it works</a>
+      <a href="login.html" data-login-link>Log in</a>
+    </nav>
+    <a class="exit" href="https://www.google.com/search?q=weather" data-exit>Quick exit</a>
+  </div>
+</header>
+<main class="wrap chat">
+  <div class="chat-top">
+    <h1>Your chat</h1>
+    <a href="account.html">Back to my account</a>
+  </div>
+  <p class="status" id="status" role="status">Loading your chat</p>
+  <section id="chat" hidden>
+    <button class="textlink" type="button" id="older" hidden>Show earlier messages</button>
+    <div class="thread" id="thread" role="log" aria-label="Messages" tabindex="0"></div>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <form class="composer" id="composer">
+      <label class="sr" for="message">Your message</label>
+      <textarea id="message" name="message" rows="2" maxlength="4000" autocomplete="off"></textarea>
+      <button class="button" type="submit">Send</button>
+    </form>
+    <p class="hint">Only you and your advisor can read this chat. Messages cannot be deleted one by one.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div>
+      <p>This is not an emergency service. If you are in danger, call your local emergency number.</p>
+      <div data-helplines hidden></div>
+    </div>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</footer>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/thread.js?v=12"></script>
+<script src="js/chat.js?v=12"></script>
+</body>
+</html>
